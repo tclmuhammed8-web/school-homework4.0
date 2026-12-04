@@ -49,18 +49,15 @@ a.lk{display:block;text-align:center;text-decoration:none;color:#fff;padding:14p
 </svg></header>
 <main>
 <div class="card" id="role">👑 نسخة المشرف</div>
-<div class="card hide" id="onl"><div class="onl"><span class="dot"></span><span>أولياء الأمور المتصلون الآن</span></div><div class="big" id="onn">0</div></div>
+<div class="card hide" id="onl"><div class="onl"><span class="dot"></span><span>أولياء الأمور المتصلون الآن</span></div><div class="big" id="onn">0</div><div class="note" id="onst" style="text-align:center"></div></div>
 <div class="card hide" id="lg"><b>🔐 تسجيل الدخول</b><label>كلمة المرور</label><input id="pin" type="password" autocomplete="current-password"><button id="go">دخول</button></div>
 <div class="card hide" id="cfgBox"><b>⚙️ إعدادات المدرسة</b>
  <label>اسم المدرسة</label><input id="cn">
  <label>العام الدراسي</label><input id="cy" placeholder="2026 / 2027">
  <label>عبارة الإعداد والتصميم</label><input id="cc" placeholder="إعداد وتصميم: اسمك">
  <label>عدد الصفوف (1 - 12)</label><input id="cg" type="number" min="1" max="12" value="6">
-  <button id="save">حفظ الإعدادات</button></div>
-<div class="card hide" id="pwBox"><b>🔑 تغيير كلمات المرور</b>
- <label>كلمة مرور المشرف الحالية</label><input id="pa0" type="password" autocomplete="current-password"><label>كلمة مرور المشرف الجديدة (6 أحرف فأكثر)</label><input id="pa1" type="password" autocomplete="new-password"><button id="pa">تغيير كلمة مرور المشرف</button><hr>
- <label>كلمة مرور المعلمين الحالية</label><input id="pt0" type="password" autocomplete="off"><label>كلمة مرور المعلمين الجديدة (6 أحرف فأكثر)</label><input id="pt1" type="password" autocomplete="off"><button id="pt">تغيير كلمة مرور المعلمين</button>
- <div class="note">بعد تغيير كلمة مرور المعلمين يحتاجون إلى الدخول مجدداً بالكلمة الجديدة.</div></div>
+  <div class="row"><div><label>رمز المشرف</label><input id="ap" type="password" autocomplete="new-password" placeholder="اتركه فارغاً لعدم التغيير"></div><div><label>رمز المعلمين</label><input id="tp" type="password" autocomplete="new-password" placeholder="اتركه فارغاً لعدم التغيير"></div></div>
+ <button id="save">حفظ الإعدادات</button></div>
 <div class="card hide" id="apps"><b>📱 فتح التطبيقات الأخرى (من جهازك فقط)</b><a class="lk" href="school-teacher.html">👩‍🏫 فتح نسخة المعلمين</a><a class="lk" href="school-parent.html">👨‍👩‍👧 فتح نسخة أولياء الأمور</a><div class="note">تدخل نسخة المعلمين تلقائياً دون كلمة مرور لأنك مسجّل كمشرف على هذا الجهاز.</div></div>
 <div class="card hide" id="tchBox"><b>✍️ إضافة واجب جديد</b>
  <div class="row"><div><label>الصف</label><select id="tg"></select></div><div><label>الشعبة</label><select id="ts"></select></div></div>
@@ -70,29 +67,24 @@ a.lk{display:block;text-align:center;text-decoration:none;color:#fff;padding:14p
  <label>إرفاق صورة أو ملف (اختياري)</label><input id="tf" type="file" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt"><div class="note">الصور تُضغط تلقائياً، والملفات حتى 3 ميغابايت</div>
  <button id="add">نشر الواجب</button></div>
 <div class="card hide" id="flt"><b>📚 عرض الواجبات</b><div class="row"><div><label>الصف</label><select id="fg"></select></div><div><label>الشعبة</label><select id="fs"></select></div></div></div>
-<div id="list"></div><button id="out" class="sec hide">تسجيل الخروج</button><div class="note" style="text-align:center;margin-top:14px">الإصدار 4.0</div></main>
-<script src="config.js"></script>
+<div id="list"></div><button id="out" class="sec hide">تسجيل الخروج</button><div class="note" style="text-align:center;margin-top:14px">الإصدار 6.0</div></main>
 <script>
-const MODE="admin",DB=CFG.db;
+const MODE="admin",DB="https://school-homework-2e587-default-rtdb.firebaseio.com";
 const $=i=>document.getElementById(i),D=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
 O=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"],
 SC=["أ","ب","ج"],C=["#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899"];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
-let TK=null,EXP=0;const EM={admin:CFG.adminEmail,teacher:CFG.teacherEmail};
-async function token(){if(MODE==="parent")return null;if(TK&&Date.now()<EXP-300000)return TK;
- const K=ls("rt_"+MODE)?"rt_"+MODE:(MODE==="teacher"&&ls("rt_admin")?"rt_admin":"");if(!K)return null;
- const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(ls(K))});
- if(!r.ok){ls(K,"");TK=null;return null}const j=await r.json();TK=j.id_token;EXP=Date.now()+j.expires_in*1000;ls(K,j.refresh_token);return TK}
-const api=async(p,m,b)=>{let q="";if(m&&m!=="GET"){const t=await token();if(!t)throw new Error("auth");q="?auth="+t}
- const r=await fetch(DB+"/"+p+".json"+q,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()};
-const sha=async s=>{s="hw|"+s;try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"d"+h}};
+const api=async(p,m,b)=>{const r=await fetch(DB+"/"+p+".json",{method:m||"GET",cache:"no-store",headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()};
+const norm=s=>String(s).replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).normalize("NFKC").trim();
+const sha=async s=>{s="hw|"+norm(s);try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"d"+h}};
 let cfg=null,items=[],sig="",loaded=false,ATT={};
 const grades=()=>Array.from({length:cfg.g},(_,i)=>"الصف "+O[i]);
-let signed=false;const authOk=()=>MODE==="parent"||signed;
+let signed=false;
+const authOk=()=>{if(MODE==="parent")return true;if(!cfg||!cfg.ah||!cfg.th)return MODE==="admin"&&loaded;const a=ls("tok_admin")===cfg.ah;return MODE==="admin"?a:(a||ls("tok_teacher")===cfg.th)};
 const fill=(s,a,v)=>{if(s.options.length!==a.length||a[0]!==s.options[0].textContent){s.innerHTML="";a.forEach(x=>{const o=document.createElement("option");o.value=o.textContent=x;s.appendChild(o)})}if(v&&a.includes(v))s.value=v};
 function ui(){const a=authOk(),adm=MODE==="admin",tch=MODE==="teacher";
- $("lg").classList.toggle("hide",a);$("onl").classList.toggle("hide",!signed);$("out").classList.toggle("hide",!signed);$("pwBox").classList.toggle("hide",!(adm&&a));$("apps").classList.toggle("hide",!(adm&&a));$("cfgBox").classList.toggle("hide",!(adm&&a));
+ $("lg").classList.toggle("hide",a||!cfg);$("onl").classList.toggle("hide",!a);$("out").classList.toggle("hide",!a);$("apps").classList.toggle("hide",!(adm&&a));$("cfgBox").classList.toggle("hide",!(adm&&a));
  $("tchBox").classList.toggle("hide",!(tch&&a&&cfg));$("flt").classList.toggle("hide",!(cfg&&a));
  $("sn").textContent=cfg?cfg.name:"منصة الواجبات المدرسية";
  $("sy").textContent=cfg?"العام الدراسي "+cfg.year:(adm?"ابدأ بإعداد المدرسة":"لم يتم إعداد المدرسة بعد");$("cr").textContent=(cfg&&cfg.credit)||"";
@@ -116,10 +108,10 @@ function render(){const box=$("list");box.innerHTML="";
   box.appendChild(c)})}
 const getAtt=id=>ATT[id]||(ATT[id]=api("att/"+id).catch(e=>{delete ATT[id];throw e}));
 async function dl(x){try{const d=await getAtt(x.id),bl=await (await fetch(d.d)).blob(),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=x.fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}catch(e){toast("تعذر تحميل الملف")}}
-async function pres(){if(!signed)return;try{await fetch(DB+"/presence/_clk_"+MODE+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"})});
+async function pres(){if(!authOk())return;try{await fetch(DB+"/presence/_clk_"+MODE+".json",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"})});
  const j=await(await fetch(DB+"/presence.json")).json()||{},sv=j["_clk_"+MODE]||Date.now();let n=0;
  for(const[k,t]of Object.entries(j)){if(k[0]==="_"||typeof t!=="number")continue;const a=sv-t;if(a<=60000)n++;else if(a>600000&&MODE==="admin")api("presence/"+k,"DELETE").catch(()=>{})}
- $("onn").textContent=n}catch(e){}}
+ $("onn").textContent=n;$("onst").textContent="آخر تحديث: "+new Date().toLocaleTimeString("ar-EG")}catch(e){$("onst").textContent="تعذر تحديث العدد"}}
 function stream(path,cb){let st=null;const set=(p,d)=>{if(p==="/"){st=d;return}const ks=p.split("/").filter(Boolean);if(st==null||typeof st!=="object")st={};let o=st;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]]}const k=ks[ks.length-1];if(d===null)delete o[k];else o[k]=d};
  try{const es=new EventSource(DB+"/"+path+".json");
  es.addEventListener("put",e=>{const x=JSON.parse(e.data);set(x.path,x.data);cb(st)});
@@ -128,35 +120,34 @@ function sync(){const n=JSON.stringify([cfg,items.map(i=>i.id+i.ts)]);if(n!==sig
 function startStreams(){stream("config",c=>{cfg=c;loaded=true;sync()});stream("homework",h=>{items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];sync()})}
 async function load(){try{const[c,h]=await Promise.all([api("config"),api("homework")]);cfg=c;loaded=true;items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];
  const n=JSON.stringify([c,items.map(i=>i.id+i.ts)]);if(n!==sig){sig=n;ui()}}catch(e){if(!sig){sig="x";ui();toast("تعذر الاتصال بالإنترنت")}}}
-$("go").onclick=async()=>{const pw=$("pin").value;if(!pw)return;try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:EM[MODE],password:pw,returnSecureToken:true})});const j=await r.json();
- if(!r.ok){toast(/PASSWORD|CREDENTIALS|USER/.test(JSON.stringify(j))?"كلمة المرور غير صحيحة":"تعذر الدخول، تحقق من إعداد التطبيق");return}
- TK=j.idToken;EXP=Date.now()+j.expiresIn*1000;ls("rt_"+MODE,j.refreshToken);signed=true;$("pin").value="";ui.f=0;ui();pres()}catch(e){toast("تعذر الاتصال بالإنترنت")}};
-$("save").onclick=async()=>{const n=$("cn").value.trim(),y=$("cy").value.trim(),g=Math.min(12,Math.max(1,+$("cg").value||1));
- if(!n||!y)return toast("أدخل اسم المدرسة والعام الدراسي");
- try{await api("config","PUT",{name:n,year:y,credit:$("cc").value.trim(),g});ui.f=0;sig="";toast("تم الحفظ ✅");load()}catch(e){toast("تعذر الحفظ، سجّل الدخول من جديد")}};
-const IDT="https://identitytoolkit.googleapis.com/v1/accounts:";
-async function chpw(role,cur,nw){if(!cur)throw"أدخل كلمة المرور الحالية";if(nw.length<6)throw"كلمة المرور الجديدة 6 أحرف على الأقل";
- const post=async(u,b)=>{const r=await fetch(IDT+u+"?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});return[r.ok,await r.json()]};
- const[o1,j]=await post("signInWithPassword",{email:EM[role],password:cur,returnSecureToken:true});if(!o1)throw"كلمة المرور الحالية غير صحيحة";
- const[o2,k]=await post("update",{idToken:j.idToken,password:nw,returnSecureToken:true});if(!o2)throw"تعذر تغيير كلمة المرور";
- if(role==="admin"){TK=k.idToken;EXP=Date.now()+k.expiresIn*1000;ls("rt_admin",k.refreshToken)}}
-[["pa","admin"],["pt","teacher"]].forEach(([id,role])=>$(id).onclick=async()=>{const c=$(id+"0"),n=$(id+"1");try{await chpw(role,c.value,n.value);c.value=n.value="";toast("تم تغيير كلمة المرور ✅")}catch(e){toast(typeof e==="string"?e:"تعذر الاتصال بالإنترنت")}});
+$("go").onclick=async()=>{const B=$("go");B.disabled=true;try{const h=await sha($("pin").value);let c=null;
+ try{c=await api("config")}catch(e){toast("تعذر الاتصال بقاعدة البيانات، تحقق من الإنترنت");return}
+ if(!c||!c.ah||!c.th){toast("لم تُحدَّد الرموز بعد، افتح نسخة المشرف أولاً");return}
+ if(h===(MODE==="admin"?c.ah:c.th)){cfg=c;ls("tok_"+MODE,h);$("pin").value="";ui.f=0;ui();pres()}else toast("الرمز غير صحيح")}finally{B.disabled=false}};
+$("pin").onkeydown=e=>{if(e.key==="Enter")$("go").click()};
+$("save").onclick=async()=>{const n=$("cn").value.trim(),y=$("cy").value.trim(),g=Math.min(12,Math.max(1,+$("cg").value||1)),ap=$("ap").value.trim(),tp=$("tp").value.trim();
+ const ah=ap?await sha(ap):cfg&&cfg.ah,th=tp?await sha(tp):cfg&&cfg.th;
+ if(!n||!y)return toast("أدخل اسم المدرسة والعام الدراسي");if(!ah||!th)return toast("حدد رمز المشرف ورمز المعلمين");
+ try{await api("config","PUT",{name:n,year:y,credit:$("cc").value.trim(),g,ah,th});ls("tok_admin",ah);$("ap").value=$("tp").value="";ui.f=0;sig="";toast("تم الحفظ ✅");load()}catch(e){toast("تعذر الحفظ")}};
 function dayOf(){const v=$("tdt").value;$("tday").textContent=v?"اليوم: "+D[new Date(v+"T12:00").getDay()]:""}
 $("tdt").value=new Date().toISOString().slice(0,10);dayOf();$("tdt").onchange=dayOf;
 ["fg","fs"].forEach(i=>$(i).onchange=render);["tg","ts"].forEach(i=>$(i).onchange=()=>ls(i,$(i).value));
 const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
-async function shrink(file){const url=URL.createObjectURL(file),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
- let w=1400,q=.82,out="";for(let i=0;i<7;i++){const k=Math.min(1,w/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<400000)break;w*=.8;q*=.9}
- URL.revokeObjectURL(url);return out.length<500000?out:null}
+async function shrink(file){const bm=await createImageBitmap(file);let w=1000,q=.7,out="";
+ for(let i=0;i<3;i++){const k=Math.min(1,w/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<160000)break;w*=.8;q-=.1}
+ if(bm.close)bm.close();return out.length<320000?out:null}
 $("add").onclick=async()=>{const t=$("ttx").value.trim(),d=$("tdt").value;if(!t||!d)return toast("أدخل التاريخ ونص الواجب");
- const id="h"+Date.now(),f=$("tf").files[0],B=$("add");let meta={};B.disabled=true;B.textContent="جارٍ النشر...";
- try{if(f){if(f.type.startsWith("image/")){const u=await shrink(f);if(!u)throw"الصورة كبيرة جداً";await api("att/"+id,"PUT",{img:u});meta={hasImg:true}}
-   else{if(f.size>3e6)throw"حجم الملف أكبر من 3 ميغابايت";await api("att/"+id,"PUT",{d:await b64(f)});meta={fn:f.name,ft:f.type}}}
-  await api("homework/"+id,"PUT",{grade:$("tg").value,sec:$("ts").value,subject:$("tsub").value.trim(),text:t,date:d,day:D[new Date(d+"T12:00").getDay()],ts:Date.now(),...meta});
-  $("ttx").value="";$("tsub").value="";$("tf").value="";$("fg").value=$("tg").value;$("fs").value=$("ts").value;toast("تم نشر الواجب ✅");sig="";load()}
- catch(e){toast(typeof e==="string"?e:"تعذر النشر، تحقق من الاتصال")}
+ const id="h"+Date.now(),f=$("tf").files[0],B=$("add"),rec={grade:$("tg").value,sec:$("ts").value,subject:$("tsub").value.trim(),text:t,date:d,day:D[new Date(d+"T12:00").getDay()],ts:Date.now()};
+ B.disabled=true;B.textContent="جارٍ التجهيز...";
+ try{let att=null;
+  if(f){if(f.type.startsWith("image/")){const u=await shrink(f);if(!u)throw"الصورة كبيرة جداً";att={img:u};rec.hasImg=true}
+   else{if(f.size>3e6)throw"حجم الملف أكبر من 3 ميغابايت";att={d:await b64(f)};rec.fn=f.name;rec.ft=f.type}}
+  items=[...items,{id,...rec}];if(att)ATT[id]=Promise.resolve(att);$("fg").value=rec.grade;$("fs").value=rec.sec;sync();
+  $("ttx").value="";$("tsub").value="";$("tf").value="";B.disabled=false;B.textContent="نشر الواجب";toast("جارٍ النشر...");
+  if(att)await api("att/"+id,"PUT",att);await api("homework/"+id,"PUT",rec);toast("تم نشر الواجب ✅")}
+ catch(e){items=items.filter(x=>x.id!==id);sig="";sync();toast(typeof e==="string"?e:"تعذر النشر، تحقق من الاتصال وحاول مرة أخرى")}
  finally{B.disabled=false;B.textContent="نشر الواجب"}};
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}})}
-(async()=>{if(MODE!=="parent")signed=!!(await token().catch(()=>null));load();pres();startStreams();if(MODE==="teacher"&&!ls("rt_teacher")&&ls("rt_admin"))$("role").textContent="👑 أنت مسجّل كمشرف — نسخة المعلمين"})();setInterval(()=>{if(!document.hidden)pres()},5000);setInterval(()=>{if(!document.hidden)load()},15000);
-$("out").onclick=()=>{ls("rt_admin","");ls("rt_teacher","");location.reload()};
+(async()=>{load();pres();startStreams();if(MODE==="teacher"&&!ls("tok_teacher")&&ls("tok_admin"))$("role").textContent="👑 أنت مسجّل كمشرف — نسخة المعلمين"})();setInterval(()=>{if(!document.hidden)pres()},5000);setInterval(()=>{if(!document.hidden)load()},15000);
+$("out").onclick=()=>{ls("tok_admin","");ls("tok_teacher","");location.reload()};
 </script></body></html>

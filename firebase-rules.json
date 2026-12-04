@@ -1,8 +1,8 @@
 {
   "rules": {
-    "config":   { ".read": true, ".write": "auth != null && auth.uid === 'ضع_UID_المشرف'" },
-    "homework": { ".read": true, ".write": "auth != null && (auth.uid === 'ضع_UID_المشرف' || auth.uid === 'ضع_UID_المعلمين')" },
+    "config":   { ".read": true, ".write": true },
+    "homework": { ".read": true, ".write": true },
     "presence": { ".read": true, ".write": true, "$id": { ".validate": "newData.isNumber() && $id.length <= 40" } },
-    "att":      { ".read": true, ".write": "auth != null && (auth.uid === 'ضع_UID_المشرف' || auth.uid === 'ضع_UID_المعلمين')" }
+    "att":      { ".read": true, ".write": true }
   }
 }

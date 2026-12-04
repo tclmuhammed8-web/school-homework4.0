@@ -64,26 +64,21 @@ a.lk{display:block;text-align:center;text-decoration:none;color:#fff;padding:14p
  <label>إرفاق صورة أو ملف (اختياري)</label><input id="tf" type="file" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt"><div class="note">الصور تُضغط تلقائياً، والملفات حتى 3 ميغابايت</div>
  <button id="add">نشر الواجب</button></div>
 <div class="card hide" id="flt"><b>📚 عرض الواجبات</b><div class="row"><div><label>الصف</label><select id="fg"></select></div><div><label>الشعبة</label><select id="fs"></select></div></div></div>
-<div id="list"></div><div class="note" style="text-align:center;margin-top:14px">الإصدار 4.0</div></main>
-<script src="config.js"></script>
+<div id="list"></div><div class="note" style="text-align:center;margin-top:14px">الإصدار 6.0</div></main>
 <script>
-const MODE="parent",DB=CFG.db;
+const MODE="parent",DB="https://school-homework-2e587-default-rtdb.firebaseio.com";
 const $=i=>document.getElementById(i),D=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
 O=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"],
 SC=["أ","ب","ج"],C=["#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899"];
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
-let TK=null,EXP=0;const EM={admin:CFG.adminEmail,teacher:CFG.teacherEmail};
-async function token(){if(MODE==="parent")return null;if(TK&&Date.now()<EXP-300000)return TK;
- const K=ls("rt_"+MODE)?"rt_"+MODE:(MODE==="teacher"&&ls("rt_admin")?"rt_admin":"");if(!K)return null;
- const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(ls(K))});
- if(!r.ok){ls(K,"");TK=null;return null}const j=await r.json();TK=j.id_token;EXP=Date.now()+j.expires_in*1000;ls(K,j.refresh_token);return TK}
-const api=async(p,m,b)=>{let q="";if(m&&m!=="GET"){const t=await token();if(!t)throw new Error("auth");q="?auth="+t}
- const r=await fetch(DB+"/"+p+".json"+q,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()};
-const sha=async s=>{s="hw|"+s;try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"d"+h}};
+const api=async(p,m,b)=>{const r=await fetch(DB+"/"+p+".json",{method:m||"GET",cache:"no-store",headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()};
+const norm=s=>String(s).replace(/[\u200b-\u200f\u202a-\u202e\ufeff]/g,"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).normalize("NFKC").trim();
+const sha=async s=>{s="hw|"+norm(s);try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"d"+h}};
 let cfg=null,items=[],sig="",loaded=false,ATT={};
 const grades=()=>Array.from({length:cfg.g},(_,i)=>"الصف "+O[i]);
-let signed=false;const authOk=()=>MODE==="parent"||signed;
+let signed=false;
+const authOk=()=>{if(MODE==="parent")return true;if(!cfg||!cfg.ah||!cfg.th)return MODE==="admin"&&loaded;const a=ls("tok_admin")===cfg.ah;return MODE==="admin"?a:(a||ls("tok_teacher")===cfg.th)};
 const fill=(s,a,v)=>{if(s.options.length!==a.length||a[0]!==s.options[0].textContent){s.innerHTML="";a.forEach(x=>{const o=document.createElement("option");o.value=o.textContent=x;s.appendChild(o)})}if(v&&a.includes(v))s.value=v};
 function ui(){const a=authOk(),adm=MODE==="admin",tch=MODE==="teacher";
  $("lg").classList.toggle("hide",a);$("cfgBox").classList.toggle("hide",!(adm&&a));
@@ -118,9 +113,6 @@ function sync(){const n=JSON.stringify([cfg,items.map(i=>i.id+i.ts)]);if(n!==sig
 function startStreams(){stream("config",c=>{cfg=c;loaded=true;sync()});stream("homework",h=>{items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];sync()})}
 async function load(){try{const[c,h]=await Promise.all([api("config"),api("homework")]);cfg=c;loaded=true;items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];
  const n=JSON.stringify([c,items.map(i=>i.id+i.ts)]);if(n!==sig){sig=n;ui()}}catch(e){if(!sig){sig="x";ui();toast("تعذر الاتصال بالإنترنت")}}}
-$("go").onclick=async()=>{const pw=$("pin").value;if(!pw)return;try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:EM[MODE],password:pw,returnSecureToken:true})});const j=await r.json();
- if(!r.ok){toast(/PASSWORD|CREDENTIALS|USER/.test(JSON.stringify(j))?"كلمة المرور غير صحيحة":"تعذر الدخول، تحقق من إعداد التطبيق");return}
- TK=j.idToken;EXP=Date.now()+j.expiresIn*1000;ls("rt_"+MODE,j.refreshToken);signed=true;$("pin").value="";ui.f=0;ui()}catch(e){toast("تعذر الاتصال بالإنترنت")}};
 $("save").onclick=async()=>{const n=$("cn").value.trim(),y=$("cy").value.trim(),g=Math.min(12,Math.max(1,+$("cg").value||1));
  if(!n||!y)return toast("أدخل اسم المدرسة والعام الدراسي");
  try{await api("config","PUT",{name:n,year:y,credit:$("cc").value.trim(),g});ui.f=0;sig="";toast("تم الحفظ ✅");load()}catch(e){toast("تعذر الحفظ، سجّل الدخول من جديد")}};
@@ -128,21 +120,24 @@ function dayOf(){const v=$("tdt").value;$("tday").textContent=v?"اليوم: "+D
 $("tdt").value=new Date().toISOString().slice(0,10);dayOf();$("tdt").onchange=dayOf;
 ["fg","fs"].forEach(i=>$(i).onchange=render);["tg","ts"].forEach(i=>$(i).onchange=()=>ls(i,$(i).value));
 const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
-async function shrink(file){const url=URL.createObjectURL(file),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
- let w=1400,q=.82,out="";for(let i=0;i<7;i++){const k=Math.min(1,w/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<400000)break;w*=.8;q*=.9}
- URL.revokeObjectURL(url);return out.length<500000?out:null}
+async function shrink(file){const bm=await createImageBitmap(file);let w=1000,q=.7,out="";
+ for(let i=0;i<3;i++){const k=Math.min(1,w/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(bm,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<160000)break;w*=.8;q-=.1}
+ if(bm.close)bm.close();return out.length<320000?out:null}
 $("add").onclick=async()=>{const t=$("ttx").value.trim(),d=$("tdt").value;if(!t||!d)return toast("أدخل التاريخ ونص الواجب");
- const id="h"+Date.now(),f=$("tf").files[0],B=$("add");let meta={};B.disabled=true;B.textContent="جارٍ النشر...";
- try{if(f){if(f.type.startsWith("image/")){const u=await shrink(f);if(!u)throw"الصورة كبيرة جداً";await api("att/"+id,"PUT",{img:u});meta={hasImg:true}}
-   else{if(f.size>3e6)throw"حجم الملف أكبر من 3 ميغابايت";await api("att/"+id,"PUT",{d:await b64(f)});meta={fn:f.name,ft:f.type}}}
-  await api("homework/"+id,"PUT",{grade:$("tg").value,sec:$("ts").value,subject:$("tsub").value.trim(),text:t,date:d,day:D[new Date(d+"T12:00").getDay()],ts:Date.now(),...meta});
-  $("ttx").value="";$("tsub").value="";$("tf").value="";$("fg").value=$("tg").value;$("fs").value=$("ts").value;toast("تم نشر الواجب ✅");sig="";load()}
- catch(e){toast(typeof e==="string"?e:"تعذر النشر، تحقق من الاتصال")}
+ const id="h"+Date.now(),f=$("tf").files[0],B=$("add"),rec={grade:$("tg").value,sec:$("ts").value,subject:$("tsub").value.trim(),text:t,date:d,day:D[new Date(d+"T12:00").getDay()],ts:Date.now()};
+ B.disabled=true;B.textContent="جارٍ التجهيز...";
+ try{let att=null;
+  if(f){if(f.type.startsWith("image/")){const u=await shrink(f);if(!u)throw"الصورة كبيرة جداً";att={img:u};rec.hasImg=true}
+   else{if(f.size>3e6)throw"حجم الملف أكبر من 3 ميغابايت";att={d:await b64(f)};rec.fn=f.name;rec.ft=f.type}}
+  items=[...items,{id,...rec}];if(att)ATT[id]=Promise.resolve(att);$("fg").value=rec.grade;$("fs").value=rec.sec;sync();
+  $("ttx").value="";$("tsub").value="";$("tf").value="";B.disabled=false;B.textContent="نشر الواجب";toast("جارٍ النشر...");
+  if(att)await api("att/"+id,"PUT",att);await api("homework/"+id,"PUT",rec);toast("تم نشر الواجب ✅")}
+ catch(e){items=items.filter(x=>x.id!==id);sig="";sync();toast(typeof e==="string"?e:"تعذر النشر، تحقق من الاتصال وحاول مرة أخرى")}
  finally{B.disabled=false;B.textContent="نشر الواجب"}};
 if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}})}
-(async()=>{if(MODE!=="parent")signed=!!(await token().catch(()=>null));load();startStreams()})();setInterval(()=>{if(!document.hidden)load()},15000);
-if(MODE==="parent"&&!ls("rt_admin")){let cid=ls("cid");if(!cid){cid="p"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);ls("cid",cid)}
- const U=DB+"/presence/"+cid+".json",beat=()=>fetch(U,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"}),keepalive:true}).catch(()=>{}),bye=()=>fetch(U,{method:"DELETE",keepalive:true}).catch(()=>{});
- beat();setInterval(()=>{if(!document.hidden)beat()},20000);document.addEventListener("visibilitychange",()=>document.hidden?bye():beat());addEventListener("pagehide",bye)}
+(async()=>{load();startStreams()})();setInterval(()=>{if(!document.hidden)load()},15000);
+if(MODE==="parent"){let cid=ls("cid");if(!cid){cid="p"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);ls("cid",cid)}
+ const U=DB+"/presence/"+cid+".json",beat=()=>fetch(U,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"})}).catch(()=>{}),bye=()=>fetch(U,{method:"DELETE",keepalive:true}).catch(()=>{});
+ beat();setInterval(()=>{if(!document.hidden)beat()},15000);document.addEventListener("visibilitychange",()=>document.hidden?bye():beat());addEventListener("pagehide",bye);addEventListener("online",beat)}
 
 </script></body></html>
