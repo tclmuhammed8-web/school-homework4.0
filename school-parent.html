@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0284c7"><link rel="manifest" href="manifest-parent.json"><link rel="icon" href="icon-parent-192.png"><link rel="apple-touch-icon" href="icon-parent-192.png"><meta name="mobile-web-app-capable" content="yes">
+<title>واجبات المدرسة - أولياء الأمور</title>
+<style>
+:root{--bg:#fff7e6;--card:#fff;--tx:#2d1b4e;--mu:#7a5f9e;--pr:#7c3aed;--pr2:#ec4899;--ac:#f59e0b;--bd:#f3d9ff;--dg:#dc2626;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1b1233;--card:#2a1d4a;--tx:#fff3e0;--mu:#c4b5e8;--bd:#44307a;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh}
+header{background:linear-gradient(180deg,#0284c7,#38bdf8 55%,#bae6fd);color:#fff;padding:20px 12px 0;border-radius:0 0 30px 30px;text-align:center;overflow:hidden}header svg{display:block;width:100%;max-width:640px;margin:8px auto 0}.card>b{color:var(--pr);font-size:16px}#role{background:linear-gradient(90deg,#fde68a,#fbcfe8);color:#4a2a00;text-align:center;font-weight:700;border:0}
+header h1{margin:0;font-size:24px;text-shadow:0 2px 0 rgba(0,0,0,.2)}header p{margin:6px 0 0;opacity:.9;font-size:14px}
+main{max-width:640px;margin:16px auto 40px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.06)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px}.row>*{flex:1}
+button{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border:0;font-weight:700;cursor:pointer;margin-top:12px}
+button.sec{background:var(--bd);color:var(--tx)}button.mini{width:auto;padding:6px 10px;margin:10px 0 0;background:var(--dg);font-size:12px}
+.tabs{display:flex;gap:8px}.tabs button{margin:0;background:var(--card);color:var(--mu);border:1px solid var(--bd)}.tabs button.on{background:var(--pr);color:#fff}
+.hw{border-right:5px solid var(--ac)}.hw .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mu)}
+.hw h3{margin:8px 0 4px;font-size:16px;color:var(--pr)}.hw p{margin:0;white-space:pre-wrap;line-height:1.7}
+.badge{background:var(--ac);color:#fff;border-radius:99px;padding:3px 10px;font-weight:700}
+.empty{text-align:center;color:var(--mu);padding:30px 10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .card{width:100%;max-width:420px;margin:0;max-height:90vh;overflow:auto}
+.hide{display:none!important}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2d1b4e;color:#fff;padding:12px 18px;border-radius:14px;z-index:99;font-size:14px;box-shadow:0 4px 14px rgba(0,0,0,.3)}.cr{font-size:13px;font-weight:700;margin:4px 0 0;color:#fef9c3}.note{font-size:12px;color:var(--mu);margin-top:8px}
+@font-face{font-family:"Naskh";src:url(naskh-arabic-700.woff2) format("woff2");font-weight:700;unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+200C-200F;font-display:swap}
+@font-face{font-family:"Naskh";src:url(naskh-latin-700.woff2) format("woff2");font-weight:700;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+FEFF;font-display:swap}
+body,input,select,textarea,button{font-family:"Naskh","Noto Naskh Arabic","Traditional Arabic",serif!important}
+*{font-weight:700!important}html{font-size:19px}body{font-size:1.1rem}input,select,textarea,button{font-size:1.05rem!important}label{font-size:1rem}
+.card>b{font-size:1.2rem}.hw h3{font-size:1.45rem}.hw p{font-size:1.2rem;line-height:1.9}.badge,.meta,.note{font-size:.95rem}header h1{font-size:2rem}header p{font-size:1.1rem}.big{font-size:90px}.onl{font-size:1.2rem}
+a.lk{display:block;text-align:center;text-decoration:none;color:#fff;padding:14px;border-radius:12px;margin-top:10px;background:linear-gradient(135deg,var(--pr),var(--pr2))}hr{border:0;border-top:1px dashed var(--bd);margin:16px 0}
+</style></head><body>
+<header><h1 id="sn">منصة الواجبات المدرسية</h1><p id="sy"></p><p id="cr" class="cr"></p>
+<svg viewBox="0 0 400 150" aria-hidden="true"><defs><pattern id="fn" width="7" height="14" patternUnits="userSpaceOnUse"><rect x="3" width="1.8" height="14" fill="#7c4a1e"/></pattern><g id="k"><circle cy="-27" r="6" fill="#fcd9b6"/><path d="M-6-28a6 6 0 0 1 12 0z" fill="#4a2c17"/><rect x="-5" y="-21" width="10" height="14" rx="3" fill="#fff" stroke="#cbd5e1" stroke-width=".6"/><rect x="-9" y="-20" width="5" height="10" rx="2" fill="currentColor"/><rect x="-5" y="-9" width="10" height="5" rx="1" fill="#1e3a8a"/><path d="M-2-5L-3 0M2-5L3 0" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/></g></defs>
+<circle cx="346" cy="38" r="30" fill="#fef08a" opacity=".35"/><circle cx="346" cy="38" r="24" fill="#fde047" opacity=".5"/><circle cx="346" cy="38" r="17" fill="#facc15"/><g stroke="#fde047" stroke-width="3" stroke-linecap="round"><path d="M346 10v6M346 60v6M318 38h6M368 38h6M326 18l4 4M362 54l4 4M366 18l-4 4M330 54l-4 4"/></g>
+<g fill="#fff" opacity=".9"><ellipse cx="60" cy="30" rx="26" ry="9"/><ellipse cx="78" cy="24" rx="16" ry="9"/><ellipse cx="20" cy="60" rx="18" ry="6"/></g>
+<rect y="122" width="400" height="28" fill="#4ade80"/><path d="M0 140h400" stroke="#fde68a" stroke-width="8" opacity=".8"/>
+<rect x="195" y="4" width="3" height="48" fill="#475569"/><circle cx="196.5" cy="4" r="2.5" fill="#facc15"/><path d="M198 7h36v21h-36z" fill="#fff"/><path d="M198 7h36v7h-36z" fill="#ce1126"/><path d="M198 21h36v7h-36z" fill="#000"/><text x="216" y="19.6" text-anchor="middle" font-size="6.5" font-weight="700" fill="#007a3d">الله أكبر</text>
+<rect x="112" y="64" width="176" height="58" fill="#e3c391"/><rect x="108" y="58" width="184" height="7" fill="#c9a56b"/><rect x="168" y="50" width="64" height="72" fill="#ecd2a3"/><rect x="164" y="44" width="72" height="7" fill="#c9a56b"/><rect x="112" y="114" width="176" height="8" fill="#c9a56b"/>
+<rect x="190" y="58" width="20" height="9" rx="1" fill="#fff"/><path d="M193 62.5h14" stroke="#007a3d" stroke-width="1.5"/>
+<g fill="#bae6fd" stroke="#7c4a1e" stroke-width="1.5"><path d="M122 106V94a7 7 0 0 1 14 0V106z"/><path d="M146 106V94a7 7 0 0 1 14 0V106z"/><path d="M246 106V94a7 7 0 0 1 14 0V106z"/><path d="M270 106V94a7 7 0 0 1 14 0V106z"/><path d="M178 84V75a4.5 4.5 0 0 1 9 0V84z"/><path d="M213 84V75a4.5 4.5 0 0 1 9 0V84z"/></g>
+<path d="M185 122V104a15 15 0 0 1 30 0V122z" fill="#c9a56b"/><path d="M190 122V105a10 10 0 0 1 20 0V122z" fill="#5b3a1e"/>
+<rect x="36" y="92" width="8" height="32" fill="#92400e"/><circle cx="40" cy="84" r="20" fill="#22c55e"/><circle cx="28" cy="96" r="12" fill="#16a34a"/>
+<rect x="356" y="98" width="7" height="26" fill="#92400e"/><circle cx="360" cy="92" r="16" fill="#f97316"/>
+<rect x="60" y="116" width="124" height="14" fill="url(#fn)"/><rect x="216" y="116" width="124" height="14" fill="url(#fn)"/><g fill="#7c4a1e"><rect x="60" y="116" width="124" height="2"/><rect x="216" y="116" width="124" height="2"/></g><g fill="#c9a56b"><rect x="60" y="126" width="124" height="4"/><rect x="216" y="126" width="124" height="4"/></g><g fill="#d4b078"><rect x="180" y="106" width="7" height="24"/><rect x="213" y="106" width="7" height="24"/></g><g fill="#b08d57"><rect x="178" y="103" width="11" height="4"/><rect x="211" y="103" width="11" height="4"/></g><use href="#k" x="96" y="140" color="#3b82f6"/><use href="#k" x="122" y="142" color="#ec4899"/><use href="#k" x="152" y="141" color="#10b981"/><use href="#k" x="250" y="141" color="#a855f7"/><use href="#k" x="280" y="142" color="#f97316"/><use href="#k" transform="translate(195 134) scale(.85)" color="#ef4444"/><use href="#k" transform="translate(207 131) scale(.8)" color="#0ea5e9"/>
+</svg></header>
+<main>
+<div class="card" id="role">👨‍👩‍👧 نسخة أولياء الأمور (للعرض فقط)</div>
+<div class="card hide" id="lg"><b>🔐 تسجيل الدخول</b><label>كلمة المرور</label><input id="pin" type="password" autocomplete="current-password"><button id="go">دخول</button></div>
+<div class="card hide" id="cfgBox"><b>⚙️ إعدادات المدرسة</b>
+ <label>اسم المدرسة</label><input id="cn">
+ <label>العام الدراسي</label><input id="cy" placeholder="2026 / 2027">
+ <label>عبارة الإعداد والتصميم</label><input id="cc" placeholder="إعداد وتصميم: اسمك">
+ <label>عدد الصفوف (1 - 12)</label><input id="cg" type="number" min="1" max="12" value="6">
+  <button id="save">حفظ الإعدادات</button></div>
+<div class="card hide" id="tchBox"><b>✍️ إضافة واجب جديد</b>
+ <div class="row"><div><label>الصف</label><select id="tg"></select></div><div><label>الشعبة</label><select id="ts"></select></div></div>
+ <label>المادة</label><input id="tsub" placeholder="مثال: الرياضيات">
+ <label>التاريخ</label><input id="tdt" type="date"><div class="note" id="tday"></div>
+ <label>الواجب</label><textarea id="ttx" placeholder="اكتب الواجب هنا..."></textarea>
+ <label>إرفاق صورة أو ملف (اختياري)</label><input id="tf" type="file" accept="image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt"><div class="note">الصور تُضغط تلقائياً، والملفات حتى 3 ميغابايت</div>
+ <button id="add">نشر الواجب</button></div>
+<div class="card hide" id="flt"><b>📚 عرض الواجبات</b><div class="row"><div><label>الصف</label><select id="fg"></select></div><div><label>الشعبة</label><select id="fs"></select></div></div></div>
+<div id="list"></div><div class="note" style="text-align:center;margin-top:14px">الإصدار 4.0</div></main>
+<script src="config.js"></script>
+<script>
+const MODE="parent",DB=CFG.db;
+const $=i=>document.getElementById(i),D=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],
+O=["الأول","الثاني","الثالث","الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"],
+SC=["أ","ب","ج"],C=["#ef4444","#3b82f6","#10b981","#f59e0b","#8b5cf6","#ec4899"];
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+let TK=null,EXP=0;const EM={admin:CFG.adminEmail,teacher:CFG.teacherEmail};
+async function token(){if(MODE==="parent")return null;if(TK&&Date.now()<EXP-300000)return TK;
+ const K=ls("rt_"+MODE)?"rt_"+MODE:(MODE==="teacher"&&ls("rt_admin")?"rt_admin":"");if(!K)return null;
+ const r=await fetch("https://securetoken.googleapis.com/v1/token?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(ls(K))});
+ if(!r.ok){ls(K,"");TK=null;return null}const j=await r.json();TK=j.id_token;EXP=Date.now()+j.expires_in*1000;ls(K,j.refresh_token);return TK}
+const api=async(p,m,b)=>{let q="";if(m&&m!=="GET"){const t=await token();if(!t)throw new Error("auth");q="?auth="+t}
+ const r=await fetch(DB+"/"+p+".json"+q,{method:m||"GET",headers:{"Content-Type":"application/json"},body:b===undefined?undefined:JSON.stringify(b)});if(!r.ok)throw new Error(r.status);return r.json()};
+const sha=async s=>{s="hw|"+s;try{const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=5381;for(const c of s)h=(h*33^c.charCodeAt(0))>>>0;return"d"+h}};
+let cfg=null,items=[],sig="",loaded=false,ATT={};
+const grades=()=>Array.from({length:cfg.g},(_,i)=>"الصف "+O[i]);
+let signed=false;const authOk=()=>MODE==="parent"||signed;
+const fill=(s,a,v)=>{if(s.options.length!==a.length||a[0]!==s.options[0].textContent){s.innerHTML="";a.forEach(x=>{const o=document.createElement("option");o.value=o.textContent=x;s.appendChild(o)})}if(v&&a.includes(v))s.value=v};
+function ui(){const a=authOk(),adm=MODE==="admin",tch=MODE==="teacher";
+ $("lg").classList.toggle("hide",a);$("cfgBox").classList.toggle("hide",!(adm&&a));
+ $("tchBox").classList.toggle("hide",!(tch&&a&&cfg));$("flt").classList.toggle("hide",!(cfg&&a));
+ $("sn").textContent=cfg?cfg.name:"منصة الواجبات المدرسية";
+ $("sy").textContent=cfg?"العام الدراسي "+cfg.year:(adm?"ابدأ بإعداد المدرسة":"لم يتم إعداد المدرسة بعد");$("cr").textContent=(cfg&&cfg.credit)||"";
+ if(cfg){["tg","fg"].forEach(i=>fill($(i),grades(),ls(i)));["ts","fs"].forEach(i=>fill($(i),SC,ls(i)));
+  if(adm&&!ui.f){ui.f=1;$("cn").value=cfg.name;$("cy").value=cfg.year;$("cc").value=cfg.credit||"";$("cg").value=cfg.g}}
+ render()}
+function render(){const box=$("list");box.innerHTML="";
+ if(!cfg||!authOk()){if(!cfg&&MODE!=="admin")box.innerHTML='<div class="card empty">لا توجد بيانات بعد</div>';return}
+ const g=$("fg").value,s=$("fs").value;ls("fg",g);ls("fs",s);
+ const a=items.filter(x=>x.grade===g&&x.sec===s).sort((x,y)=>y.date.localeCompare(x.date)||y.ts-x.ts);
+ if(!a.length){box.innerHTML='<div class="card empty">📭 لا توجد واجبات لهذا الصف والشعبة</div>';return}
+ a.forEach((x,i)=>{const k=C[i%C.length],c=document.createElement("div");c.className="card hw";c.style.borderRightColor=k;
+  const m=document.createElement("div");m.className="meta";const b=document.createElement("span");b.className="badge";b.style.background=k;b.textContent=x.day+" • "+x.date;
+  const gs=document.createElement("span");gs.textContent=x.grade+" / شعبة "+x.sec;m.append(b,gs);
+  const h=document.createElement("h3");h.textContent=x.subject||"واجب";h.style.color=k;const p=document.createElement("p");p.textContent=x.text;c.append(m,h,p);
+  if(x.hasImg){const im=document.createElement("img");im.style.cssText="width:100%;border-radius:12px;margin-top:10px";c.append(im);getAtt(x.id).then(d=>{if(d&&d.img&&d.img.startsWith("data:image/jpeg"))im.src=d.img}).catch(()=>{})}
+  if(x.fn){const f=document.createElement("button");f.className="sec";f.textContent="📎 تحميل: "+x.fn;f.onclick=()=>dl(x);c.append(f)}
+  if(MODE!=="parent"){const d=document.createElement("button");d.className="mini";d.textContent="حذف";
+   d.onclick=async()=>{if(d.dataset.s!=="1"){d.dataset.s="1";d.textContent="اضغط مرة أخرى للتأكيد";setTimeout(()=>{d.dataset.s="";d.textContent="حذف"},3000);return}
+    try{await api("homework/"+x.id,"DELETE");if(x.hasImg||x.fn)await api("att/"+x.id,"DELETE");toast("تم الحذف");load()}catch(e){toast("تعذر الحذف")}};c.append(d)}
+  box.appendChild(c)})}
+const getAtt=id=>ATT[id]||(ATT[id]=api("att/"+id).catch(e=>{delete ATT[id];throw e}));
+async function dl(x){try{const d=await getAtt(x.id),bl=await (await fetch(d.d)).blob(),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=x.fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}catch(e){toast("تعذر تحميل الملف")}}
+function stream(path,cb){let st=null;const set=(p,d)=>{if(p==="/"){st=d;return}const ks=p.split("/").filter(Boolean);if(st==null||typeof st!=="object")st={};let o=st;for(let i=0;i<ks.length-1;i++){if(o[ks[i]]==null||typeof o[ks[i]]!=="object")o[ks[i]]={};o=o[ks[i]]}const k=ks[ks.length-1];if(d===null)delete o[k];else o[k]=d};
+ try{const es=new EventSource(DB+"/"+path+".json");
+ es.addEventListener("put",e=>{const x=JSON.parse(e.data);set(x.path,x.data);cb(st)});
+ es.addEventListener("patch",e=>{const x=JSON.parse(e.data),b=x.path==="/"?"":x.path;for(const k in x.data)set(b+"/"+k,x.data[k]);cb(st)})}catch(e){}}
+function sync(){const n=JSON.stringify([cfg,items.map(i=>i.id+i.ts)]);if(n!==sig){sig=n;ui()}}
+function startStreams(){stream("config",c=>{cfg=c;loaded=true;sync()});stream("homework",h=>{items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];sync()})}
+async function load(){try{const[c,h]=await Promise.all([api("config"),api("homework")]);cfg=c;loaded=true;items=h?Object.entries(h).map(([id,v])=>({id,...v})):[];
+ const n=JSON.stringify([c,items.map(i=>i.id+i.ts)]);if(n!==sig){sig=n;ui()}}catch(e){if(!sig){sig="x";ui();toast("تعذر الاتصال بالإنترنت")}}}
+$("go").onclick=async()=>{const pw=$("pin").value;if(!pw)return;try{const r=await fetch("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key="+CFG.apiKey,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:EM[MODE],password:pw,returnSecureToken:true})});const j=await r.json();
+ if(!r.ok){toast(/PASSWORD|CREDENTIALS|USER/.test(JSON.stringify(j))?"كلمة المرور غير صحيحة":"تعذر الدخول، تحقق من إعداد التطبيق");return}
+ TK=j.idToken;EXP=Date.now()+j.expiresIn*1000;ls("rt_"+MODE,j.refreshToken);signed=true;$("pin").value="";ui.f=0;ui()}catch(e){toast("تعذر الاتصال بالإنترنت")}};
+$("save").onclick=async()=>{const n=$("cn").value.trim(),y=$("cy").value.trim(),g=Math.min(12,Math.max(1,+$("cg").value||1));
+ if(!n||!y)return toast("أدخل اسم المدرسة والعام الدراسي");
+ try{await api("config","PUT",{name:n,year:y,credit:$("cc").value.trim(),g});ui.f=0;sig="";toast("تم الحفظ ✅");load()}catch(e){toast("تعذر الحفظ، سجّل الدخول من جديد")}};
+function dayOf(){const v=$("tdt").value;$("tday").textContent=v?"اليوم: "+D[new Date(v+"T12:00").getDay()]:""}
+$("tdt").value=new Date().toISOString().slice(0,10);dayOf();$("tdt").onchange=dayOf;
+["fg","fs"].forEach(i=>$(i).onchange=render);["tg","ts"].forEach(i=>$(i).onchange=()=>ls(i,$(i).value));
+const b64=b=>new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});
+async function shrink(file){const url=URL.createObjectURL(file),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=j;im.src=url});
+ let w=1400,q=.82,out="";for(let i=0;i<7;i++){const k=Math.min(1,w/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(out.length<400000)break;w*=.8;q*=.9}
+ URL.revokeObjectURL(url);return out.length<500000?out:null}
+$("add").onclick=async()=>{const t=$("ttx").value.trim(),d=$("tdt").value;if(!t||!d)return toast("أدخل التاريخ ونص الواجب");
+ const id="h"+Date.now(),f=$("tf").files[0],B=$("add");let meta={};B.disabled=true;B.textContent="جارٍ النشر...";
+ try{if(f){if(f.type.startsWith("image/")){const u=await shrink(f);if(!u)throw"الصورة كبيرة جداً";await api("att/"+id,"PUT",{img:u});meta={hasImg:true}}
+   else{if(f.size>3e6)throw"حجم الملف أكبر من 3 ميغابايت";await api("att/"+id,"PUT",{d:await b64(f)});meta={fn:f.name,ft:f.type}}}
+  await api("homework/"+id,"PUT",{grade:$("tg").value,sec:$("ts").value,subject:$("tsub").value.trim(),text:t,date:d,day:D[new Date(d+"T12:00").getDay()],ts:Date.now(),...meta});
+  $("ttx").value="";$("tsub").value="";$("tf").value="";$("fg").value=$("tg").value;$("fs").value=$("ts").value;toast("تم نشر الواجب ✅");sig="";load()}
+ catch(e){toast(typeof e==="string"?e:"تعذر النشر، تحقق من الاتصال")}
+ finally{B.disabled=false;B.textContent="نشر الواجب"}};
+if('serviceWorker'in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').then(r=>{document.addEventListener('visibilitychange',()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!window._rl){window._rl=1;location.reload()}})}
+(async()=>{if(MODE!=="parent")signed=!!(await token().catch(()=>null));load();startStreams()})();setInterval(()=>{if(!document.hidden)load()},15000);
+if(MODE==="parent"&&!ls("rt_admin")){let cid=ls("cid");if(!cid){cid="p"+Math.random().toString(36).slice(2,12)+Date.now().toString(36);ls("cid",cid)}
+ const U=DB+"/presence/"+cid+".json",beat=()=>fetch(U,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({".sv":"timestamp"}),keepalive:true}).catch(()=>{}),bye=()=>fetch(U,{method:"DELETE",keepalive:true}).catch(()=>{});
+ beat();setInterval(()=>{if(!document.hidden)beat()},20000);document.addEventListener("visibilitychange",()=>document.hidden?bye():beat());addEventListener("pagehide",bye)}
+
+</script></body></html>
